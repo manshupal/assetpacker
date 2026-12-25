@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssetPacker — Link Cleaner, Policy Checker & Data Packer</title>
+  <meta name="description" content="क्रिएटर्स और वेबसाइट वालों के लिए ब्राउज़र-आधारित टूल: लिंक क्लीनर, प्री-पब्लिश पॉलिसी चेकर, JSON/CSV/HTML पैकर और UTM बिल्डर।" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 44L32 16l14 28H18zm14-14l-5 10h10l-5-10z' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-row">
+      <a class="brand" href="#top">
+        <span class="logo-box">AP</span>
+        <span>AssetPacker</span>
+      </a>
+      <nav class="tabs" aria-label="Tools">
+        <button class="tab active" data-tab="links">Link Cleaner</button>
+        <button class="tab" data-tab="utm">UTM Builder</button>
+        <button class="tab" data-tab="guard">Policy Checker</button>
+        <button class="tab" data-tab="packer">Data Packer</button>
+        <button class="tab" data-tab="about">About & Privacy</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="hero">
+      <h1>Creator & Web Utility Suite</h1>
+      <p>100% ब्राउज़र में चलने वाला टूल — बिना लॉगिन, बिना सर्वर अपलोड। लोकल सेव (<code>localStorage</code>) के साथ।</p>
+    </section>
+
+    <section id="links" class="panel active">
+      <h2>Bulk Link Cleaner & Deduplicator</h2>
+      <p class="hint">एक लाइन में एक URL डालें। ट्रैकिंग पैरामीटर (<code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, <code>igshid</code>, <code>si</code>, <code>ref</code>) हट जाएंगे।</p>
+      <label for="rawLinks">URLs</label>
+      <textarea id="rawLinks" placeholder="https://example.com/item?utm_source=ig&fbclid=123"></textarea>
+      <div class="actions">
+        <button class="btn primary" id="btnClean">Clean Links</button>
+        <button class="btn" id="btnCopyClean">Copy</button>
+        <button class="btn" id="btnDlClean">Download .TXT</button>
+        <button class="btn ghost" id="btnSaveLinks">Save Preset</button>
+      </div>
+      <pre id="cleanOut" class="output">यहाँ साफ़ लिंक दिखेंगे...</pre>
+    </section>
+
+    <section id="utm" class="panel">
+      <h2>UTM & Campaign Link Builder</h2>
+      <p class="hint">अपने लिंक में साफ़ ट्रैकिंग टैग जोड़ें और कॉपी करें।</p>
+      <label for="utmBase">Base URL</label>
+      <input id="utmBase" type="url" placeholder="https://manshupal.github.io/hisab-parchi/" />
+      <div class="grid-3">
+        <div>
+          <label for="utmSource">Source</label>
+          <input id="utmSource" type="text" placeholder="youtube_shorts" />
+        </div>
+        <div>
+          <label for="utmMedium">Medium</label>
+          <input id="utmMedium" type="text" placeholder="pinned_comment" />
+        </div>
+        <div>
+          <label for="utmCampaign">Campaign</label>
+          <input id="utmCampaign" type="text" placeholder="dec_launch" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="btnBuildUtm">Generate Link</button>
+        <button class="btn" id="btnCopyUtm">Copy Link</button>
+      </div>
+      <pre id="utmOut" class="output">यहाँ तैयार लिंक दिखेगा...</pre>
+    </section>
+
+    <section id="guard" class="panel">
+      <h2>Pre-Publish Policy & Limit Checker</h2>
+      <p class="hint">पोस्ट या वीडियो डालने से पहले लंबाई, लिंक और डिस्क्लेमर जाँचें।</p>
+      <div class="grid-2">
+        <div>
+          <label for="platform">Platform</label>
+          <select id="platform">
+            <option value="yt">YouTube / Shorts (Title ≤ 100)</option>
+            <option value="ig">Instagram Reels (Caption ≤ 2200)</option>
+            <option value="fb">Facebook Reels / Post</option>
+          </select>
+        </div>
+        <div>
+          <label for="postTitle">Title / Hook</label>
+          <input id="postTitle" type="text" placeholder="वीडियो का शीर्षक..." />
+        </div>
+      </div>
+      <label for="postDesc">Description / Caption</label>
+      <textarea id="postDesc" placeholder="डिस्क्रिप्शन, लिंक और डिस्क्लेमर यहाँ डालें..."></textarea>
+      <div class="actions">
+        <button class="btn primary" id="btnCheck">Run Check</button>
+      </div>
+      <ul id="checkList" class="checks"></ul>
+    </section>
+
+    <section id="packer" class="panel">
+      <h2>AssetPacker (List → JSON / CSV / HTML / Markdown)</h2>
+      <p class="hint">हर लाइन में <code>नाम | मान</code> लिखें (जैसे <code>Mic | ₹499</code>)।</p>
+      <label for="rawPack">Input Lines</label>
+      <textarea id="rawPack" placeholder="Mic | ₹499&#10;Tripod | ₹799"></textarea>
+      <div class="actions">
+        <button class="btn primary" data-pack="json">JSON</button>
+        <button class="btn primary" data-pack="csv">CSV</button>
+        <button class="btn primary" data-pack="html">HTML</button>
+        <button class="btn primary" data-pack="md">Markdown</button>
+        <button class="btn" id="btnCopyPack">Copy</button>
+        <button class="btn" id="btnDlPack">Download</button>
+      </div>
+      <pre id="packOut" class="output">यहाँ पैक किया हुआ आउटपुट दिखेगा...</pre>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>About & Privacy</h2>
+      <p class="hint">यह टूल आपके ब्राउज़र में ही चलता है; कोई डेटा किसी बाहरी सर्वर पर नहीं भेजा जाता। पब्लिश करने से पहले प्लेटफ़ॉर्म के नियम खुद भी जाँचें।</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">AssetPacker • GitHub Pages • Browser-only utility</div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
